@@ -29,35 +29,36 @@ window.IHMI = {
     { num: 7, label: "institutions" }
   ],
 
+  // Communities are shown by code only (region · Tr tribal / Nt non-tribal · number). Never add community names.
   zones: [
     { name: "North", color: "#c8772b", lead: "AIIMS, New Delhi",
       communities: [
-        { name: "Jat", state: "Haryana" },
-        { name: "Kanyakubja Brahmin", state: "Uttar Pradesh" },
-        { name: "Chamar", state: "Uttar Pradesh / Bihar" },
-        { name: "Ladakhi", state: "Ladakh", tribal: true }
+        { code: "NoTrE04", tribal: true },
+        { code: "NoNtE05", tribal: false },
+        { code: "NoNtE06", tribal: false },
+        { code: "NoNtE07", tribal: false }
       ] },
     { name: "East & North-East", color: "#2f7d43", lead: "BRIC–IBSD, Imphal",
       communities: [
-        { name: "Rarhi Brahmin", state: "West Bengal" },
-        { name: "Kayastha", state: "West Bengal" },
-        { name: "Munda", state: "Jharkhand", tribal: true },
-        { name: "Khasi", state: "Meghalaya", tribal: true },
-        { name: "Meitei", state: "Manipur", tribal: true }
+        { code: "EaTrE08", tribal: true },
+        { code: "EaTrE09", tribal: true },
+        { code: "EaTrE10", tribal: true },
+        { code: "EaNtE11", tribal: false },
+        { code: "EaNtE12", tribal: false }
       ] },
     { name: "West", color: "#1f3c73", lead: "KEMHRC · SPPU · NCCS, Pune",
       communities: [
-        { name: "Maratha", state: "Maharashtra" },
-        { name: "Deshastha Brahmin", state: "Maharashtra" },
-        { name: "Bhil", state: "Maharashtra", tribal: true }
+        { code: "WeTrE01", tribal: true },
+        { code: "WeNtE02", tribal: false },
+        { code: "WeNtE03", tribal: false }
       ] },
     { name: "South", color: "#8a5a9e", lead: "SRMIMS, Chennai · TDU, Bengaluru",
       communities: [
-        { name: "Vokkaliga", state: "Karnataka" },
-        { name: "Adi Karnataka", state: "Karnataka" },
-        { name: "Kallar", state: "Tamil Nadu" },
-        { name: "Banjara", state: "Telangana", tribal: true },
-        { name: "Jawadu", state: "Telangana / Andhra Pradesh", tribal: true }
+        { code: "SoTrE13", tribal: true },
+        { code: "SoTrE14", tribal: true },
+        { code: "SoNtE15", tribal: false },
+        { code: "SoNtE16", tribal: false },
+        { code: "SoNtE17", tribal: false }
       ] }
   ],
 
@@ -102,9 +103,6 @@ window.IHMI = {
       bio: "Public-health researcher working on non-communicable diseases and community-based studies.",
       role: "Co-investigator: community sampling framework.",
       scholar: "https://scholar.google.com/citations?user=D3K9etAAAAAJ" },
-    { inst: "aiims", name: "Dr Ritvik Amarchand", title: "AIIMS, New Delhi", photo: "",
-      bio: "Profile to be added.",
-      role: "Co-investigator, North zone (to be confirmed)." },
     { inst: "ibsd", name: "Dr Sarangthem Indira Devi", title: "Scientist, BRIC–IBSD, Imphal", photo: "assets/img/team/indira-devi.jpg",
       bio: "Microbiologist studying bacterial and fungal diversity of North-East India's unique ecological niches.",
       role: "Site Principal Investigator, North-East.",
@@ -121,6 +119,9 @@ window.IHMI = {
       bio: "Biological anthropologist working on human variation in South Asia.",
       role: "Co-investigator: community selection and anthropological assessment.",
       scholar: "https://scholar.google.co.in/citations?user=-AAW5GMAAAAJ" },
+    { inst: "sppu", name: "Dr Shaunak Kulkarni", title: "Department of Anthropology, SPPU, Pune", photo: "",
+      bio: "Anthropologist in the SPPU team that selected the communities and carried out the anthropological assessment.",
+      role: "Co-investigator: anthropological assessment." },
     { inst: "sppu", name: "Dr Girish Tillu", title: "Department of Health Sciences, SPPU, Pune", photo: "",
       bio: "Ayurveda physician-scientist bridging traditional knowledge and biomedical research.",
       role: "Co-investigator: Ayurvedic Prakriti assessment.",
@@ -129,6 +130,9 @@ window.IHMI = {
       bio: "Works on Ayurvedic concepts of food and nutrition and on medicinal-plant science.",
       role: "Co-investigator: Prakriti assessment and traditional diets.",
       scholar: "https://scholar.google.com/citations?user=NNGdC9IAAAAJ" },
+    { inst: "srm", name: "Dr John P. Mechenro", title: "SRM Institutes for Medical Science, Chennai", photo: "",
+      bio: "Co-ordinated South-zone recruitment for IHMI at SRMIMS.",
+      role: "Site co-ordinator, South zone." },
     { inst: "srm", name: "Dr B. S. Ramakrishna", title: "Gastroenterology, SRM Institutes for Medical Science, Chennai", photo: "assets/img/team/bs-ramakrishna.jpg",
       bio: "Gastroenterologist and former head of Gastrointestinal Sciences at CMC Vellore, with long-standing work on gut microbes.",
       role: "Site Principal Investigator, South zone.",
@@ -137,14 +141,15 @@ window.IHMI = {
 
   // Consortium working groups (from the consortium author list)
   groups: [
-    { name: "Conceptualisation and project writing", members: "Abhijit Kulkarni, Dhiraj Dhotre, Sanjay Juvekar, Shantanu Ozarkar, Shreyas Kumbhare, Vilas Sinkar, Yogesh Shouche" },
-    { name: "Ayurvedic Prakriti assessment", members: "Sanket V. Sharma, Sumit Salunke, Venkatesh Shankar" },
-    { name: "Anthropological assessment", members: "Akanksha Choudhari, Chaitali Choudhari, Gauri Bhide, John P. Mechenro, L. Mohindro Singh, Mahima Gulbani, Ng. Ngashangva, Simmy Frankenstein, Vivek Pakhare, Y. Randhir Babu Singh" },
-    { name: "Sampling", members: "Aditi Deshpande, Akanksha Choudhari, Ashwini Hagir, Chaitali Choudhari, Gauri Bhide, John P. Mechenro, L. Mohindro Singh, Mahima Gulbani, Mitali Inamdar, Mohak Gujare, Ng. Ngashangva, Omkar Godse, Sanket V. Sharma, Shubham Gurav, Simmy Frankenstein, Sumit Salunke, Swapnil Bodkhe, Venkatesh Shankar, Vivek Pakhare, Y. Randhir Babu Singh" },
-    { name: "Microbial isolation", members: "Ashwini Hagir, Mitali Inamdar, Namrata Jiya" },
+    { name: "Project coordination and administration", members: "Anand Krishnan, B. S. Ramakrishna, Dhiraj Agarwal, Dhiraj Dhotre, Girish Tillu, Govind K. Makharia, John P. Mechenro, Mahima Gulbani, Omkar Godse, Sanjay Juvekar, Sarangthem Indira Devi, Shantanu Ozarkar, Shaunak Kulkarni, Simmy Frankenstein, Subrahmanya Kumar Kukkupuni, Swapnil Bodkhe, Varun Shah, Vineet Ahuja, Yogesh Shouche" },
+    { name: "Conceptualisation and project writing", members: "Abhijit Kulkarni, Dhiraj Dhotre, Sanjay Juvekar, Shantanu Ozarkar, Shreyas Kumbhare, Shrikant Bhute, Swapnil Bodkhe, Vilas Sinkar, Yogesh Shouche" },
+    { name: "Ayurvedic Prakriti assessment", members: "Sanket V. Sharma, Sumit Salunke, Swapnil Bodkhe, Venkatesh Shankar" },
+    { name: "Anthropological assessment", members: "Akanksha Choudhari, Chaitali Choudhari, Gauri Bhide, John P. Mechenro, L. Mohindro Singh, Mahima Gulbani, Ng. Ngashangva, Simmy Frankenstein, Swapnil Bodkhe, Vivek Pakhare, Y. Randhir Babu Singh" },
+    { name: "Sampling", members: "Aditi Deshpande, Akanksha Choudhari, Ashwini Hagir, Chaitali Choudhari, Gauri Bhide, Ibohal Lai, John P. Mechenro, L. Mohindro Singh, Mahima Gulbani, Mitali Inamdar, Mohak Gujare, Ng. Ngashangva, Omkar Godse, Sanket V. Sharma, Shubham Gurav, Simmy Frankenstein, Sumit Salunke, Swapnil Bodkhe, Venkatesh Shankar, Vivek Pakhare, Y. Randhir Babu Singh" },
+    { name: "Microbial isolation", members: "Ashwini Hagir, Mitali Inamdar, Namrata Jiya, Swapnil Bodkhe" },
     { name: "NGS sequencing", members: "Abhishek Gupta, Aditi Deshpande, Arinjay Gire, Ashwini Hagir, Mitali Inamdar, Mohak Gujare, Namrata Jiya, Shivang Bhanushali, Shubham Gurav, Swapnil Bodkhe" },
-    { name: "Data curation", members: "Aditi Deshpande, Arinjay Gire, Chaitali Choudhari, Dhiraj Agarwal, Dhiraj Dhotre, Himangi Lubree, Mitali Inamdar, Prajakta Pakhale, Shantanu Ozarkar, Sonam Malik, Sukanya Dange, Varun Shah" },
-    { name: "Data analysis", members: "Abhishek Gupta, Dattatray Mongad, Dhiraj Dhotre, Mitali Inamdar" },
-    { name: "Biobanking", members: "Aditi Deshpande, Arinjay Gire, John P. Mechenro, Mitali Inamdar, Varun Shah" }
+    { name: "Data curation", members: "Aditi Deshpande, Arinjay Gire, Chaitali Choudhari, Dhiraj Agarwal, Dhiraj Dhotre, Himangi Lubree, Mitali Inamdar, Prajakta Pakhale, Shantanu Ozarkar, Sonam Malik, Sukanya Dange, Swapnil Bodkhe, Varun Shah" },
+    { name: "Data analysis", members: "Abhishek Gupta, Dattatray Mongad, Dhiraj Dhotre, Mitali Inamdar, Swapnil Bodkhe" },
+    { name: "Biobanking", members: "Aditi Deshpande, Arinjay Gire, John P. Mechenro, Mitali Inamdar, Swapnil Bodkhe, Varun Shah" }
   ]
 };

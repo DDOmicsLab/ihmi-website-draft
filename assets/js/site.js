@@ -44,7 +44,7 @@
   header.innerHTML =
     '<a class="skip" href="#main">Skip to content</a>' +
     '<div class="wrap nav">' +
-    '<a class="brand" href="' + base + 'index.html"><img src="' + base + 'assets/img/logos/ihmi-logo-square.jpg" alt="IHMI logo" width="48" height="48">' +
+    '<a class="brand" href="' + base + 'index.html"><img src="' + base + 'assets/img/logos/ihmi-logo-square.jpg" alt="IHMI logo" width="64" height="64">' +
     "<span><b>IHMI</b><small>Indian Human Microbiome Initiative</small></span></a>" +
     '<nav aria-label="Main"><ul class="nav-links" id="navlinks">' + links + "</ul></nav>" +
     '<img class="nav-dbt" src="' + base + 'assets/img/logos/dbt.png" alt="Department of Biotechnology, Government of India">' +
@@ -66,7 +66,7 @@
   footer.innerHTML =
     '<div class="wrap"><div class="foot-grid">' +
     '<div><div class="foot-brand"><img src="' + base + 'assets/img/logos/ihmi-logo-square.jpg" alt=""><div><b style="color:#fff;font-size:1.1rem">Indian Human Microbiome Initiative</b><br>A national reference for India\'s gut microbiome</div></div>' +
-    "<p>Funded by the Department of Biotechnology, Ministry of Science and Technology, Government of India. Sanction order BT/PR23968/BRB/10/1602/2017, dated 9 March 2020. Nodal institute: BRIC–National Centre for Cell Science, Pune.</p></div>" +
+    "<p>Funded by the Department of Biotechnology, Ministry of Science and Technology, Government of India.<br>Sanction order BT/PR23968/BRB/10/1602/2017, dated 9 March 2020.<br>Nodal institute: BRIC–National Centre for Cell Science, Pune.</p></div>" +
     '<div><h4>Project</h4><ul><li><a href="' + base + 'about.html">About IHMI</a></li><li><a href="' + base + 'study.html">Study design</a></li><li><a href="' + base + 'communities.html">Communities</a></li><li><a href="' + base + 'team.html">People &amp; partners</a></li><li><a href="' + base + 'future.html">Future directions</a></li></ul></div>' +
     '<div><h4>Learn</h4><ul><li><a href="' + base + 'learn/microbiome.html">What is the gut microbiome?</a></li><li><a href="' + base + 'learn/diet.html">Diet and microbes</a></li><li><a href="' + base + 'learn/why-india.html">Why India-specific?</a></li><li><a href="' + base + 'learn/therapeutics.html">Towards therapeutics</a></li><li><a href="' + base + 'learn/faq.html">FAQ &amp; ethics</a></li></ul></div>' +
     '<div><h4>Researchers</h4><ul><li><a href="' + base + 'resource.html">Data &amp; resources</a></li><li><a href="' + base + 'resource.html#access">Request data access</a></li><li><a href="' + base + 'resource.html#protocols">Protocols (SOPs)</a></li><li><a href="' + base + 'outreach.html">Outreach &amp; media</a></li><li><a href="mailto:dheeraj@nccs.res.in">Contact the team</a></li></ul></div>' +
@@ -109,7 +109,7 @@
       return '<div class="card zone" style="--z:' + z.color + '"><h3>' + esc(z.name) + " <small>" + z.communities.length + " communities</small></h3>" +
         '<p class="muted" style="font-size:.88rem;margin-bottom:8px">Field lead: ' + esc(z.lead) + '</p><ul class="comm">' +
         z.communities.map(function (c) {
-          return "<li><span>" + esc(c.name) + (c.tribal ? '<span class="tag-tribal">Tribal</span>' : "") + '</span><span class="st">' + esc(c.state) + "</span></li>";
+          return '<li><span class="code">' + esc(c.code) + "</span>" + '<span class="st">' + (c.tribal ? '<span class="tag-tribal">Tribal</span>' : "Non-tribal") + "</span></li>";
         }).join("") + "</ul></div>";
     }).join("");
   });

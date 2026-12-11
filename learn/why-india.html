@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/img/logos/ihmi-logo-square.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=3">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
 </head>
 <body>
 <main id="main">
@@ -32,7 +32,27 @@
     <p>In a landmark study of over 7,000 people across one Chinese province, <strong>geographic location</strong> was the strongest factor explaining microbiome differences. Microbiome-based disease models built in one district performed poorly in others. If that happens within one province, carrying models across continents is even riskier.</p>
     <div class="callout"><strong>The practical point:</strong> a probiotic, diagnostic test or "healthy range" developed on Western data may not work the same way for Indian patients. Indian disease studies need Indian healthy baselines, matched for region, community and diet.</div>
 
-    <h2>Why India is a natural laboratory</h2>
+    
+    <figure class="anim reveal" aria-labelledby="cap-ref">
+      <svg viewBox="0 0 680 320" role="img" aria-label="Animated illustration: when a healthy range is built from one population, healthy people from another population can fall outside it">
+        <rect x="160" y="40" width="200" height="210" fill="var(--chip-bg)"/>
+        <text x="260" y="30" text-anchor="middle" class="svg-t">"Healthy range" from the reference</text>
+        <path d="M159.2 250 C 209.6 250 226.4 80 260 80 C 293.6 80 310.4 250 360.8 250 Z" fill="#9aa5b1" opacity=".55"/>
+        <g class="shift">
+          <path d="M149.60000000000002 250 C 204.8 250 223.2 100 260 100 C 296.8 100 315.2 250 370.4 250 Z" fill="var(--brand)" opacity=".55"/>
+          <g class="flag"><circle cx="232" cy="196" r="7" fill="var(--accent)"/><circle cx="262" cy="176" r="7" fill="var(--accent)"/><circle cx="246" cy="226" r="7" fill="var(--accent)"/><circle cx="300" cy="224" r="7" fill="var(--accent)"/></g>
+        </g>
+        <line x1="40" y1="250" x2="660" y2="250" stroke="var(--ink)" stroke-width="2"/>
+        <text x="350" y="282" text-anchor="middle" class="svg-s">A microbiome measure (illustrative)</text>
+        <g transform="translate(40 300)">
+          <rect width="14" height="14" rx="3" fill="#9aa5b1"/><text x="22" y="12" class="svg-s">Reference group</text>
+          <rect x="210" width="14" height="14" rx="3" fill="var(--brand)" opacity=".8"/><text x="232" y="12" class="svg-s">Healthy, elsewhere</text>
+          <circle cx="457" cy="7" r="7" fill="var(--accent)"/><text x="470" y="12" class="svg-s">Wrongly flagged</text>
+        </g>
+      </svg>
+      <figcaption id="cap-ref">If the "normal" range comes from another population, perfectly healthy people can look abnormal. A local baseline avoids that mistake.</figcaption>
+    </figure>
+<h2>Why India is a natural laboratory</h2>
     <div class="grid g2" style="margin:18px 0">
       <div class="card"><h3>Thousands of communities</h3><p>More than 4,000 endogamous groups, many with distinct food traditions kept over generations.</p></div>
       <div class="card"><h3>Every kind of landscape</h3><p>Ten biogeographic zones, from cold desert to humid tropics, coasts, plains and hills.</p></div>
@@ -56,7 +76,7 @@
   </article>
 </section>
 </main>
-<script src="../assets/js/data.js?v=3"></script>
-<script src="../assets/js/site.js?v=3"></script>
+<script src="../assets/js/data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
 </body>
 </html>

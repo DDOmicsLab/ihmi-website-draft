@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/img/logos/ihmi-logo-square.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=3">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
 </head>
 <body>
 <main id="main">
@@ -27,6 +27,50 @@
     <h2>Fibre: food for microbes</h2>
     <p>Dietary fibre passes undigested through the small intestine and reaches the colon, where microbes ferment it. The products, mainly <strong>short-chain fatty acids</strong> such as acetate, propionate and butyrate, nourish the gut lining, help regulate inflammation and influence blood sugar and appetite.</p>
     <p>Whole grains, millets, pulses and dals, vegetables, fruits, nuts and seeds are rich in fibre. Many traditional Indian meals built around these foods are naturally high in fibre.</p>
+
+    <figure class="anim reveal" aria-labelledby="cap-fibre">
+      <svg viewBox="0 0 680 330" role="img" aria-label="Animation: dietary fibre reaches gut microbes, which ferment it into short-chain fatty acids that feed the cells of the gut lining">
+        <g class="lining">
+          <rect x="300" y="24" width="360" height="52" rx="10" fill="#f3c9b8"/>
+          <g fill="#fbe0d4" stroke="#e7a58e" stroke-width="2">
+            <rect x="310" y="32" width="60" height="36" rx="16" class="cell c1"/><rect x="380" y="32" width="60" height="36" rx="16" class="cell c2"/>
+            <rect x="450" y="32" width="60" height="36" rx="16" class="cell c3"/><rect x="520" y="32" width="60" height="36" rx="16" class="cell c4"/>
+            <rect x="590" y="32" width="60" height="36" rx="16" class="cell c5"/>
+          </g>
+          <text x="480" y="98" text-anchor="middle" class="svg-s">Gut lining cells</text>
+        </g>
+        <g transform="translate(92 230)">
+          <ellipse cx="0" cy="18" rx="74" ry="16" fill="#000" opacity=".06"/>
+          <ellipse rx="74" ry="26" fill="#fff" stroke="var(--line)" stroke-width="3"/>
+          <circle cx="-30" cy="-6" r="14" fill="#d9b35b"/><circle cx="-10" cy="-10" r="12" fill="#c98f2d"/>
+          <circle cx="16" cy="-6" r="15" fill="#6aa84f"/><circle cx="38" cy="-4" r="10" fill="#e07a1f"/>
+          <text y="62" text-anchor="middle" class="svg-t">Millets, dals,</text>
+          <text y="84" text-anchor="middle" class="svg-t">vegetables</text>
+        </g>
+        <g class="strands" stroke="#b5873a" stroke-width="5" fill="none" stroke-linecap="round">
+          <path class="strand s1" d="M0 0 q12 -10 24 0 t24 0 t24 0"/>
+          <path class="strand s2" d="M0 0 q12 -10 24 0 t24 0 t24 0"/>
+          <path class="strand s3" d="M0 0 q12 -10 24 0 t24 0 t24 0"/>
+        </g>
+        <g transform="translate(470 230)">
+          <ellipse rx="150" ry="62" fill="var(--chip-bg)"/>
+          <g class="chomp"><rect x="-80" y="-14" width="40" height="15" rx="7.5" fill="#3b82c4"/></g>
+          <g class="chomp" style="animation-delay:-.5s"><circle cx="-12" cy="14" r="9" fill="#1f9d8b"/><circle cx="4" cy="14" r="9" fill="#1f9d8b"/></g>
+          <g class="chomp" style="animation-delay:-1s"><rect x="30" y="-22" width="40" height="15" rx="7.5" fill="#3b82c4"/></g>
+          <g class="chomp" style="animation-delay:-1.4s"><rect x="56" y="10" width="34" height="13" rx="6.5" fill="#5a6fd1"/></g>
+          <g class="chomp" style="animation-delay:-.2s"><circle cx="-40" cy="22" r="8" fill="#1f9d8b"/><circle cx="-26" cy="22" r="8" fill="#1f9d8b"/></g>
+          <text y="92" text-anchor="middle" class="svg-t">Gut microbes ferment the fibre</text>
+        </g>
+        <g class="bubbles">
+          <circle cx="400" cy="160" r="9" class="bub u1"/><circle cx="450" cy="160" r="7" class="bub u2"/>
+          <circle cx="500" cy="160" r="10" class="bub u3"/><circle cx="550" cy="160" r="7" class="bub u4"/>
+          <circle cx="600" cy="160" r="8" class="bub u5"/>
+        </g>
+        <text x="300" y="140" class="svg-s" text-anchor="end">Short-chain fatty acids</text>
+        <text x="300" y="160" class="svg-s" text-anchor="end">(butyrate and others)</text>
+      </svg>
+      <figcaption id="cap-fibre">We cannot digest most fibre ourselves. Our gut microbes can, and what they make feeds the gut lining.</figcaption>
+    </figure>
 
     <div class="callout"><strong>Lost over generations?</strong> Experiments in mice show that low-fibre diets can make some gut microbes disappear, and that the loss can build up over generations. Studies of traditional communities find microbes that are rare in industrialised populations. Documenting them before diets change is part of IHMI's purpose.</div>
 
@@ -65,7 +109,7 @@
   </article>
 </section>
 </main>
-<script src="../assets/js/data.js?v=3"></script>
-<script src="../assets/js/site.js?v=3"></script>
+<script src="../assets/js/data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
 </body>
 </html>

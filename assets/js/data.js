@@ -7,8 +7,9 @@ window.IHMI = {
 
   // Home page "IHMI in numbers" — effort and resource counts only, no findings.
   stats: [
-    { num: 4080, label: "Healthy adults sampled", note: "Ages 18–55, screened against strict health criteria" },
-    { num: 17, label: "Communities", note: "Endogamous and tribal groups, three generations of continuity" },
+    { num: 3219, label: "Healthy adults", note: "Ages 18–55, stringently screened for health" },
+    { num: 4028, label: "Stool samples", note: "Collected at two timepoints" },
+    { num: 17, label: "Communities", note: "6 tribal and 11 non-tribal endogamous groups" },
     { num: 11, label: "States", note: "43 districts · 321 villages and urban areas" },
     { num: 7, label: "Biogeographic zones", note: "of India's 10 zones covered" },
     { num: 3, label: "Microbial kingdoms", note: "Bacteria, fungi and micro-eukaryotes" },
@@ -17,16 +18,15 @@ window.IHMI = {
     { num: 350, suffix: "+", label: "Gut bacterial isolates", note: "Anaerobically cultured and banked" },
     { num: 900, suffix: "+", label: "Data points per person", note: "Diet, lifestyle, anthropometry, demography" },
     { num: 680, label: "Ayurvedic Prakriti assessments", note: "By trained Ayurvedic physicians" },
-    { num: 61, label: "GenomeIndia overlap", note: "Participants with genome + microbiome + diet data" },
-    { num: 7, label: "Partner institutions", note: "Led by BRIC–NCCS, Pune, with data at IBDC" }
+    { num: 61, label: "GenomeIndia overlap", note: "Participants with genome + microbiome + diet data" }
   ],
 
   // Short strip under the home hero
   heroStats: [
-    { num: 4080, label: "participants" },
+    { num: 3219, label: "participants" },
+    { num: 4028, label: "samples over two timepoints" },
     { num: 17, label: "communities" },
-    { num: 3, label: "microbial kingdoms" },
-    { num: 7, label: "institutions" }
+    { num: 3, label: "microbial kingdoms" }
   ],
 
   // Communities are shown by code only (region · Tr tribal / Nt non-tribal · number). Never add community names.
@@ -81,7 +81,7 @@ window.IHMI = {
       role: "Long-term, controlled-access archive of all IHMI sequence data." }
   ],
 
-  // Investigators, grouped by institute id. 
+  // Investigators, grouped by institute id.
   investigators: [
     { inst: "nccs", name: "Dr Dhiraj Dhotre", title: "Scientist, BRIC–NCCS, Pune", photo: "assets/img/team/dhiraj-dhotre.jpg",
       bio: "Bioinformatician working on the human microbiome through genomics, metabolomics and culturomics.",

@@ -5,7 +5,6 @@
   root.classList.remove("no-js");
   var base = root.getAttribute("data-base") || "";   // "" for top-level pages, "../" for sub-folders
   var page = root.getAttribute("data-page") || "";
-  (function(){var d=document.createElement("div");d.className="draft-bar";d.textContent="Draft preview for IHMI collaborators: not the live site. Content is still being checked.";document.body.prepend(d);})();
 
   /* ---------- theme ---------- */
   // Launch theme is "institute". Set SHOW_SWITCHER to true to bring back the
@@ -109,7 +108,7 @@
       return '<div class="card zone" style="--z:' + z.color + '"><h3>' + esc(z.name) + " <small>" + z.communities.length + " communities</small></h3>" +
         '<p class="muted" style="font-size:.88rem;margin-bottom:8px">Field lead: ' + esc(z.lead) + '</p><ul class="comm">' +
         z.communities.map(function (c) {
-          return '<li><span class="code">' + esc(c.code) + "</span>" + '<span class="st">' + (c.tribal ? '<span class="tag-tribal">Tribal</span>' : "Non-tribal") + "</span></li>";
+          return '<li><span class="code">' + esc(c.code) + "</span></li>";
         }).join("") + "</ul></div>";
     }).join("");
   });

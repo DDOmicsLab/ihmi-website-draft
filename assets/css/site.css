@@ -420,3 +420,42 @@ tr:last-child td { border-bottom: 0; }
   .anim .strand, .anim .bub, .anim .flag { opacity: 1; }
   .anim .shift { transform: translateX(150px); }
 }
+
+/* ---------- People: square photo grid with click-to-open bios ---------- */
+.pf { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.pf button { font: 500 .88rem/1 var(--font-body); padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.pf button:hover { border-color: var(--brand); color: var(--brand-ink); }
+.pf button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.pgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 22px; }
+@media (max-width: 1000px) { .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } }
+.pc[hidden] { display: none; }
+.pc-btn { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; position: relative; border-bottom: 3px solid var(--line); padding-bottom: 14px; transition: border-color .2s; }
+.pc-btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
+.pc-ph { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #e4e4e2; border-radius: 2px; }
+.pc-ph img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: transform .45s ease; }
+.pc-ini { display: grid; place-items: center; width: 100%; height: 100%; font: 600 clamp(2rem, 5vw, 3rem)/1 var(--font-head); color: #8b8f94; letter-spacing: .04em; }
+.pc-txt { display: block; padding: 14px 34px 0 0; }
+.pc-name { display: block; font: 600 1.06rem/1.25 var(--font-head); color: var(--ink); }
+.pc-role { display: block; font-size: .86rem; color: var(--brand-ink); font-weight: 500; margin-top: 4px; }
+.pc-inst { display: block; font-size: .8rem; color: var(--muted); margin-top: 2px; letter-spacing: .02em; }
+.pc-plus { position: absolute; right: 2px; bottom: 16px; width: 22px; height: 22px; }
+.pc-plus::before, .pc-plus::after { content: ""; position: absolute; left: 3px; right: 3px; top: 10px; height: 2px; background: var(--brand); transition: transform .25s; }
+.pc-plus::after { transform: rotate(90deg); }
+.pc-btn:hover { border-color: var(--brand); }
+.pc-btn:hover .pc-ph img { transform: scale(1.04); }
+.pc.open .pc-btn { border-color: var(--brand); }
+.pc.open .pc-plus::after { transform: rotate(0deg); }
+.pc-panel { grid-column: 1 / -1; position: relative; background: var(--surface-2); border-top: 3px solid var(--brand); padding: 30px 64px 26px 32px; display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 12px 40px; animation: pcIn .25s ease; outline: none; }
+.pc-panel h3 { margin: 0 0 6px; font-size: 1.35rem; }
+.pc-panel .pc-aff { font-size: .88rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+.pc-panel p { margin: 0 0 10px; font-size: .98rem; }
+.pc-panel .role b { color: var(--brand-2-ink); }
+.pc-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; }
+.pc-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--brand); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.pc-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) { .pc-panel { grid-template-columns: 1fr; padding: 24px 56px 20px 20px; } }
+@keyframes pcIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pc-panel { animation: none; } .pc-ph img, .pc-plus::before, .pc-plus::after { transition: none; } }
+.groups-note { font-size: .85rem; color: var(--muted); margin-top: 14px; }
+@media (max-width: 520px) { .pc-name { font-size: .95rem; } .pc-role { font-size: .8rem; } .pc-inst { font-size: .76rem; } .pc-txt { padding-right: 26px; } }

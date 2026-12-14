@@ -113,23 +113,75 @@
     }).join("");
   });
 
-  /* people: <div data-people></div> */
+  /* people: <div data-people></div> — square photo grid; click a card to open the bio below its row */
   document.querySelectorAll("[data-people]").forEach(function (el) {
-    var html = "";
-    IHMI.institutes.forEach(function (inst) {
-      var people = IHMI.investigators.filter(function (p) { return p.inst === inst.id; });
-      if (!people.length) return;
-      html += '<div class="inst reveal"><div class="inst-head">' + (inst.logo ? '<img src="' + base + inst.logo + '" alt="">' : "") +
-        '<div><h3><a href="' + inst.url + '" target="_blank" rel="noopener">' + esc(inst.name) + "</a></h3>" +
-        '<div class="muted">' + esc(inst.city) + " · " + esc(inst.role) + "</div></div></div>" +
-        '<div class="grid g2">' + people.map(function (p) {
-          var initials = p.name.replace(/^(Dr|Prof)\.?\s+/i, "").split(/\s+/).map(function (w) { return w[0]; }).filter(Boolean).slice(0, 2).join("");
-          var ph = p.photo ? '<img class="ph" src="' + base + p.photo + '" alt="Portrait of ' + esc(p.name) + '" loading="lazy" width="96" height="96">' : '<div class="ph" aria-hidden="true">' + initials + "</div>";
-          return '<div class="card person">' + ph + "<div><h4>" + esc(p.name) + '</h4><div class="aff">' + esc(p.title) + "</div><p>" + esc(p.bio) + '</p><p class="role"><b>Role in IHMI:</b> ' + esc(p.role) + "</p>" +
-            (p.scholar ? '<div class="links"><a href="' + p.scholar + '" target="_blank" rel="noopener">Google Scholar ↗</a></div>' : "") + "</div></div>";
-        }).join("") + "</div></div>";
+    var instById = {};
+    IHMI.institutes.forEach(function (i) { instById[i.id] = i; });
+    var order = IHMI.institutes.map(function (i) { return i.id; });
+    var people = IHMI.investigators.slice().sort(function (a, b) { return order.indexOf(a.inst) - order.indexOf(b.inst); });
+    var used = order.filter(function (id) { return people.some(function (p) { return p.inst === id; }); });
+
+    var filters = '<div class="pf" role="group" aria-label="Filter by institution"><button type="button" aria-pressed="true" data-f="">All</button>' +
+      used.map(function (id) { return '<button type="button" aria-pressed="false" data-f="' + id + '">' + esc(instById[id].short) + "</button>"; }).join("") + "</div>";
+
+    var cards = people.map(function (p, i) {
+      var initials = p.name.replace(/^(Dr|Prof)\.?\s+/i, "").split(/\s+/).map(function (w) { return w[0]; }).filter(Boolean).slice(0, 2).join("");
+      var inst = instById[p.inst] || {};
+      var ph = p.photo ? '<img src="' + base + p.photo + '" alt="" loading="lazy" width="400" height="400">' : '<span class="pc-ini" aria-hidden="true">' + initials + "</span>";
+      return '<li class="pc" data-inst="' + p.inst + '"><button type="button" class="pc-btn" aria-expanded="false" aria-controls="pc-panel" data-i="' + i + '">' +
+        '<span class="pc-ph">' + ph + "</span>" +
+        '<span class="pc-txt"><span class="pc-name">' + esc(p.name) + '</span><span class="pc-role">' + esc(p.short || "") + '</span><span class="pc-inst">' + esc(inst.short || "") + " · " + esc(inst.city || "") + "</span></span>" +
+        '<span class="pc-plus" aria-hidden="true"></span></button></li>';
+    }).join("");
+
+    el.innerHTML = filters + '<ul class="pgrid">' + cards + "</ul>";
+    var grid = el.querySelector(".pgrid");
+    var panel = document.createElement("li");
+    panel.className = "pc-panel"; panel.id = "pc-panel"; panel.setAttribute("role", "region"); panel.tabIndex = -1;
+    var openBtn = null;
+
+    function close(focusBack) {
+      if (!openBtn) return;
+      openBtn.setAttribute("aria-expanded", "false"); openBtn.closest(".pc").classList.remove("open");
+      if (panel.parentNode) panel.parentNode.removeChild(panel);
+      if (focusBack) openBtn.focus();
+      openBtn = null;
+    }
+    function open(btn) {
+      var p = people[+btn.dataset.i], inst = instById[p.inst] || {};
+      close(false);
+      openBtn = btn; btn.setAttribute("aria-expanded", "true"); btn.closest(".pc").classList.add("open");
+      panel.setAttribute("aria-label", p.name);
+      panel.innerHTML = '<button type="button" class="pc-close" aria-label="Close">×</button>' +
+        '<div class="pc-p-head"><h3>' + esc(p.name) + '</h3><div class="pc-role">' + esc(p.short || "") + '</div><div class="pc-aff">' + esc(p.title) + "</div></div>" +
+        '<div class="pc-p-body"><p>' + esc(p.bio) + '</p><p class="role"><b>Role in IHMI:</b> ' + esc(p.role) + "</p>" +
+        '<p class="pc-links">' + (inst.url ? '<a href="' + inst.url + '" target="_blank" rel="noopener">' + esc(inst.name) + " ↗</a>" : "") +
+        (p.scholar ? '<a href="' + p.scholar + '" target="_blank" rel="noopener">Google Scholar ↗</a>' : "") + "</p></div>";
+      // insert after the last visible card in the clicked card's row
+      var li = btn.closest(".pc"), top = li.offsetTop, after = li;
+      Array.prototype.forEach.call(grid.querySelectorAll(".pc:not([hidden])"), function (c) { if (c.offsetTop === top) after = c; });
+      after.parentNode.insertBefore(panel, after.nextSibling);
+      panel.querySelector(".pc-close").addEventListener("click", function () { close(true); });
+      panel.focus({ preventScroll: true });
+      var r = panel.getBoundingClientRect();
+      if (r.bottom > window.innerHeight) panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    grid.addEventListener("click", function (e) {
+      var btn = e.target.closest(".pc-btn"); if (!btn) return;
+      if (btn === openBtn) close(true); else open(btn);
     });
-    el.innerHTML = html;
+    el.addEventListener("keydown", function (e) { if (e.key === "Escape" && openBtn) close(true); });
+    var rw = window.innerWidth;
+    window.addEventListener("resize", function () { if (window.innerWidth !== rw) { rw = window.innerWidth; if (openBtn) { var b = openBtn; close(false); open(b); } } });
+
+    el.querySelectorAll(".pf button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        close(false);
+        el.querySelectorAll(".pf button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        var f = b.dataset.f;
+        grid.querySelectorAll(".pc").forEach(function (c) { c.hidden = !!f && c.dataset.inst !== f; });
+      });
+    });
   });
 
   document.querySelectorAll("[data-groups]").forEach(function (el) {

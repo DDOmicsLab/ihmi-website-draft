@@ -1,6 +1,8 @@
 /* =========================================================
    IHMI — single source of truth for numbers, communities and people.
    Edit here; every page that shows these values updates automatically.
+   Items marked
+   documents and need a decision before the site goes live.
    ========================================================= */
 window.IHMI = {
   asOf: "December 2026",
@@ -9,7 +11,7 @@ window.IHMI = {
   stats: [
     { num: 3219, label: "Healthy adults", note: "Ages 18–55, stringently screened for health" },
     { num: 4028, label: "Stool samples", note: "Collected at two timepoints" },
-    { num: 17, label: "Communities", note: "6 tribal and 11 non-tribal endogamous groups" },
+    { num: 17, label: "Communities", note: "7 tribal and 10 non-tribal endogamous groups" },
     { num: 11, label: "States", note: "43 districts · 321 villages and urban areas" },
     { num: 7, label: "Biogeographic zones", note: "of India's 10 zones covered" },
     { num: 3, label: "Microbial kingdoms", note: "Bacteria, fungi and micro-eukaryotes" },

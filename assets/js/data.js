@@ -1,8 +1,7 @@
 /* =========================================================
    IHMI — single source of truth for numbers, communities and people.
    Edit here; every page that shows these values updates automatically.
-   Items marked
-   documents and need a decision before the site goes live.
+   
    ========================================================= */
 window.IHMI = {
   asOf: "December 2026",
@@ -65,7 +64,7 @@ window.IHMI = {
   ],
 
   institutes: [
-    { id: "nccs", name: "BRIC–National Centre for Cell Science", short: "NCCS", city: "Pune", logo: "assets/img/logos/nccs.png", url: "https://www.nccs.res.in/",
+    { id: "nccs", name: "BRIC–National Centre for Cell Science", short: "NCCS", city: "Pune", logo: "assets/img/logos/nccs-bric.jpg", url: "https://www.nccs.res.in/",
       role: "Nodal institute: study design, central training, DNA extraction, sequencing, culturomics, data curation, analysis and DNA biobank." },
     { id: "aiims", name: "All India Institute of Medical Sciences", short: "AIIMS", city: "New Delhi", logo: "assets/img/logos/aiims.png", url: "https://www.aiims.edu/",
       role: "North-zone recruitment, community medicine and gastroenterology expertise, stool biobank." },
